@@ -11,6 +11,7 @@ const DEFAULT_FIELDS = [
 ].join(',')
 
 export const DEFAULT_QUERY = 'fantasy'
+export const PAGE_SIZE = 12
 
 function normalizeBook(doc) {
   const workId = typeof doc.key === 'string' ? doc.key.split('/').pop() : ''
@@ -35,7 +36,7 @@ export async function searchBooks({
   subject = '',
   sort = '',
   page = 1,
-  limit = 12,
+  limit = PAGE_SIZE,
   signal,
 } = {}) {
   const params = new URLSearchParams({
