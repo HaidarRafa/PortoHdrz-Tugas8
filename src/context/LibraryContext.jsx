@@ -106,7 +106,10 @@ export function LibraryProvider({ children }) {
     (workId, kutipan) => {
       updateEntry(workId, (entry) => ({
         ...entry,
-        kutipan: [...entry.kutipan, { ...kutipan, id: createId() }],
+        kutipan: [
+        ...entry.kutipan,
+        { ...kutipan, id: createId(), createdAt: Date.now() },
+      ],
       }))
     },
     [updateEntry],
