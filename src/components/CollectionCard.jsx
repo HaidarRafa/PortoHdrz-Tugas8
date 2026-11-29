@@ -8,7 +8,6 @@ export default function CollectionCard({ workId, entry }) {
   const title = meta.title || workId
   const authors = Array.isArray(meta.authors) ? meta.authors : []
   const showCover = meta.coverUrl && !coverFailed
-  const catatan = typeof entry.catatan === 'string' ? entry.catatan.trim() : ''
 
   return (
     <Link className="collection-card" to={`/buku/${workId}`}>
@@ -36,18 +35,15 @@ export default function CollectionCard({ workId, entry }) {
 
         <h2 className="book-title">{title}</h2>
         <p className="book-author">
-          {authors.length ? authors.join(', ') : 'Penulis tidak diketahui'}
+          {authors.length ? authors.join(', ') : 'Penulis Tidak Diketahui'}
         </p>
 
         <div className="collection-meta">
           <span className={entry.rating ? 'personal-rating' : 'muted-text'}>
-            {entry.rating ? '★'.repeat(entry.rating) : 'Belum dinilai'}
+            {entry.rating ? '★'.repeat(entry.rating) : 'Belum Dinilai'}
           </span>
           {meta.year ? <span>{meta.year}</span> : null}
-          {entry.kutipan?.length ? <span>{entry.kutipan.length} kutipan</span> : null}
         </div>
-
-        {catatan ? <p className="collection-note">{catatan}</p> : null}
       </div>
     </Link>
   )

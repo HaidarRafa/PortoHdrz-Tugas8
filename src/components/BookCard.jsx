@@ -30,7 +30,7 @@ export default function BookCard({ book }) {
       <div className="book-info">
         <h2 className="book-title">{book.title}</h2>
         <p className="book-author">
-          {book.authors.length ? book.authors.join(', ') : 'Penulis tidak diketahui'}
+          {book.authors.length ? book.authors.join(', ') : 'Penulis Tidak Diketahui'}
         </p>
         <div className="book-meta">
           <StatusBadge status={entry.status} />

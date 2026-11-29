@@ -16,7 +16,8 @@ export default function NoteCard({ workId, entry }) {
       </div>
 
       <p className="book-author">
-        {authors.length ? authors.join(', ') : 'Penulis tidak diketahui'}
+            {authors.length ? authors.join(', ') : 'Penulis Tidak Diketahui'}
+
       </p>
 
       <div className="note-facts">

@@ -10,7 +10,7 @@ export default function useBookDetail(workId) {
   useEffect(() => {
     if (!workId) {
       setBook(null)
-      setError('Work ID tidak valid.')
+      setError('Work ID Tidak Valid.')
       setLoading(false)
       return
     }
@@ -35,7 +35,7 @@ export default function useBookDetail(workId) {
       .catch((fetchError) => {
         if (controller.signal.aborted) return
         setBook(null)
-        setError(fetchError.message || 'Gagal memuat buku.')
+        setError(fetchError.message || 'Gagal Memuat Buku.')
         setLoading(false)
       })
 

@@ -7,7 +7,7 @@ export default function StatusPicker({ workId, status }) {
   const { setStatus } = useLibrary()
 
   return (
-    <div className="status-picker" role="group" aria-label="Status buku">
+    <div className="status-picker" role="group" aria-label="Status Buku">
       {statuses.map((value) => (
         <button
           key={value}

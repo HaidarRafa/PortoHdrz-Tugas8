@@ -4,7 +4,7 @@ export default function Pagination({ page, total, limit, onPageChange }) {
   if (totalPages <= 1) return null
 
   return (
-    <nav className="pagination" aria-label="Halaman hasil">
+    <nav className="pagination" aria-label="Halaman Hasil">
       <button type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         Sebelumnya
       </button>

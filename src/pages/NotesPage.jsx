@@ -8,7 +8,7 @@ import { useLibrary } from '../context/LibraryContext.jsx'
 
 const tabs = [
   { id: 'catatan', label: 'Catatan' },
-  { id: 'kutipan', label: 'Kutipan' },
+  { id: 'kutipan', label: 'Kutipan Favorit' },
 ]
 
 export default function NotesPage() {
@@ -63,18 +63,19 @@ export default function NotesPage() {
     : quotes
 
   const isNotes = tab === 'catatan'
+  const noun = isNotes ? 'Catatan' : 'Kutipan Favorit'
   const items = isNotes ? filteredNotes : filteredQuotes
   const total = isNotes ? notes.length : quotes.length
   const emptyMessage = needle
-    ? `Tidak ada ${isNotes ? 'catatan' : 'kutipan'} yang cocok.`
-    : `Belum ada ${isNotes ? 'catatan' : 'kutipan'}.`
+    ? `Tidak Ada ${noun} Yang Cocok.`
+    : `Belum Ada ${noun}.`
 
   return (
     <section className="page">
-      <PageIntro title="Catatan" description="Catatan dan kutipan dari semua buku." />
+      <PageIntro title="Catatan" description="Jejak Bacaan Kamu, Dalam Satu Tempat." />
 
       <div className="notes-toolbar">
-        <div className="notes-tabs" role="tablist" aria-label="Jenis catatan">
+        <div className="notes-tabs" role="tablist" aria-label="Jenis Catatan">
           {tabs.map((item) => (
             <button
               key={item.id}
@@ -92,13 +93,13 @@ export default function NotesPage() {
 
         <div className="notes-search">
           <label className="visually-hidden" htmlFor="notes-search">
-            Cari catatan
+            Cari Catatan
           </label>
           <input
             id="notes-search"
             type="search"
             value={query}
-            placeholder={`Cari ${isNotes ? 'catatan' : 'kutipan'}`}
+            placeholder={`Cari ${noun}`}
             onChange={(event) => setQuery(event.target.value)}
           />
         </div>
@@ -107,7 +108,7 @@ export default function NotesPage() {
       {items.length ? (
         <>
           <p className="result-count">
-            {items.length} dari {total} {isNotes ? 'catatan' : 'kutipan'}
+            {items.length} Dari {total} {noun}
           </p>
 
           <div className="notes-list">
@@ -120,7 +121,7 @@ export default function NotesPage() {
                     <Link className="note-book-link" to={`/buku/${workId}`}>
                       {title}
                     </Link>
-                    <QuoteCard workId={workId} quote={quote} />
+                    <QuoteCard quote={quote} />
                   </div>
                 ))}
           </div>
@@ -129,7 +130,7 @@ export default function NotesPage() {
         <>
           <StateMessage variant="empty" message={emptyMessage} />
           <Link className="text-link" to="/buku">
-            Tambah buku ke koleksi
+            Tambah Buku Ke Koleksi
           </Link>
         </>
       )}

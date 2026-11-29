@@ -5,7 +5,6 @@ import StateMessage from '../components/StateMessage.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import StatusPicker from '../components/StatusPicker.jsx'
 import RatingInput from '../components/RatingInput.jsx'
-import TraitChips from '../components/TraitChips.jsx'
 import QuoteForm from '../components/QuoteForm.jsx'
 import QuoteCard from '../components/QuoteCard.jsx'
 import useBookDetail from '../hooks/useBookDetail.js'
@@ -14,20 +13,21 @@ import { useLibrary } from '../context/LibraryContext.jsx'
 export default function BookDetailPage() {
   const { workId } = useParams()
   const { book, details, loading, error } = useBookDetail(workId)
-  const { getEntry, syncMeta, setFinishedDate, setCatatan, setTokohFavorit } = useLibrary()
+  const { getEntry, syncMeta, setFinishedDate, setCatatan, setTokohFavorit, removeKutipan } =
+    useLibrary()
   const [coverFailed, setCoverFailed] = useState(false)
   const entry = getEntry(workId)
 
   useEffect(() => {
     if (!book) return
-    syncMeta(workId, book, details.subjects)
-  }, [book, details.subjects, workId, syncMeta])
+    syncMeta(workId, book)
+  }, [book, workId, syncMeta])
 
   if (loading) {
     return (
       <section className="page">
-        <PageIntro title="Detail buku" description="Memuat data buku." />
-        <StateMessage variant="loading" message="Memuat detail buku..." />
+        <PageIntro title="Detail Buku" description="Memuat Data Buku." />
+        <StateMessage variant="loading" message="Memuat Detail Buku..." />
       </section>
     )
   }
@@ -35,10 +35,10 @@ export default function BookDetailPage() {
   if (error || !book) {
     return (
       <section className="page">
-        <PageIntro title="Detail buku" description="Buku tidak ditemukan." />
-        <StateMessage variant="error" message={error || 'Buku tidak ditemukan.'} />
+        <PageIntro title="Detail Buku" description="Buku Tidak Ditemukan." />
+        <StateMessage variant="error" message={error || 'Buku Tidak Ditemukan.'} />
         <Link className="text-link" to="/buku">
-          Kembali ke jelajah
+          Kembali Ke Jelajah
         </Link>
       </section>
     )
@@ -54,7 +54,10 @@ export default function BookDetailPage() {
 
   return (
     <section className="page">
-      <PageIntro title={meta.title} description={meta.authors.join(', ') || 'Penulis tidak diketahui'} />
+      <PageIntro
+        title={meta.title}
+        description={meta.authors.join(', ') || 'Penulis Tidak Diketahui'}
+      />
 
       <div className="detail-layout">
         <aside className="detail-side">
@@ -94,25 +97,25 @@ export default function BookDetailPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Lihat di Open Library
+            Lihat Di Open Library
           </a>
         </aside>
 
         <div className="detail-main">
           <section className="detail-panel">
-            <h2>Status koleksi</h2>
+            <h2>Status Koleksi</h2>
             <StatusPicker workId={workId} status={entry.status} />
           </section>
 
           <section className="detail-panel">
-            <h2>Rating personal</h2>
+            <h2>Rating Personal</h2>
             <RatingInput workId={workId} rating={entry.rating} />
           </section>
 
           <section className="detail-panel">
-            <h2>Catatan cepat</h2>
+            <h2>Catatan Cepat</h2>
             <div className="form-row">
-              <label htmlFor="finished-date">Selesai dibaca</label>
+              <label htmlFor="finished-date">Selesai Dibaca</label>
               <input
                 id="finished-date"
                 type="date"
@@ -121,11 +124,11 @@ export default function BookDetailPage() {
               />
             </div>
             <div className="form-row">
-              <label htmlFor="favorite-character">Tokoh favorit</label>
+              <label htmlFor="favorite-character">Tokoh Favorit</label>
               <input
                 id="favorite-character"
                 value={entry.tokohFavorit}
-                placeholder="Nama tokoh"
+                placeholder="Nama Tokoh"
                 onChange={(event) => setTokohFavorit(workId, event.target.value)}
               />
             </div>
@@ -135,15 +138,10 @@ export default function BookDetailPage() {
                 id="quick-note"
                 rows={3}
                 value={entry.catatan}
-                placeholder="Catatan singkat..."
+                placeholder="Catatan Singkat..."
                 onChange={(event) => setCatatan(workId, event.target.value)}
               />
             </div>
-          </section>
-
-          <section className="detail-panel">
-            <h2>Ciri khas</h2>
-            <TraitChips workId={workId} traits={entry.ciriKhas} />
           </section>
 
           {details.description ? (
@@ -154,15 +152,19 @@ export default function BookDetailPage() {
           ) : null}
 
           <section className="detail-panel">
-            <h2>Kutipan</h2>
+            <h2>Kutipan Favorit</h2>
             <QuoteForm workId={workId} />
             <div className="quote-list">
               {entry.kutipan.length ? (
                 entry.kutipan.map((quote) => (
-                  <QuoteCard key={quote.id} workId={workId} quote={quote} />
+                  <QuoteCard
+                    key={quote.id}
+                    quote={quote}
+                    onDelete={(id) => removeKutipan(workId, id)}
+                  />
                 ))
               ) : (
-                <p className="muted-text">Belum ada kutipan.</p>
+                <p className="muted-text">Belum Ada Kutipan Favorit.</p>
               )}
             </div>
           </section>

@@ -10,7 +10,7 @@ const DEFAULT_FIELDS = [
   'subject',
 ].join(',')
 
-export const DEFAULT_QUERY = 'fantasy'
+export const DEFAULT_QUERY = ''
 export const PAGE_SIZE = 12
 
 function normalizeBook(doc) {
@@ -19,7 +19,7 @@ function normalizeBook(doc) {
 
   return {
     workId,
-    title: doc.title || 'Tanpa judul',
+    title: doc.title || 'Tanpa Judul',
     authors: Array.isArray(doc.author_name) ? doc.author_name.slice(0, 2) : [],
     year: doc.first_publish_year || null,
     coverUrl: Number.isFinite(coverId)
@@ -40,7 +40,7 @@ export async function searchBooks({
   signal,
 } = {}) {
   const params = new URLSearchParams({
-    q: query.trim() || DEFAULT_QUERY,
+    q: query.trim(),
     fields: DEFAULT_FIELDS,
     page: String(page),
     limit: String(limit),
@@ -52,7 +52,7 @@ export async function searchBooks({
   const response = await fetch(`${BASE_URL}?${params.toString()}`, { signal })
 
   if (!response.ok) {
-    throw new Error('Gagal memuat data buku dari Open Library.')
+    throw new Error('Gagal Memuat Data Buku Dari Open Library.')
   }
 
   const data = await response.json()
@@ -86,7 +86,7 @@ export async function getBookByWorkId(workId, signal) {
   const response = await fetch(`${BASE_URL}?${params.toString()}`, { signal })
 
   if (!response.ok) {
-    throw new Error('Gagal memuat detail buku.')
+    throw new Error('Gagal Memuat Detail Buku.')
   }
 
   const data = await response.json()
@@ -98,7 +98,7 @@ export async function getWorkDescription(workId, signal, depth = 0) {
   const response = await fetch(`${WORK_BASE_URL}/${workId}.json`, { signal })
 
   if (!response.ok) {
-    throw new Error('Gagal memuat deskripsi buku.')
+    throw new Error('Gagal Memuat Deskripsi Buku.')
   }
 
   const data = await response.json()
