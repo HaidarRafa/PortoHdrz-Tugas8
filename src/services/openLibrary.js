@@ -63,3 +63,54 @@ export async function searchBooks({
     total: Number(data.numFound) || 0,
   }
 }
+
+const WORK_BASE_URL = 'https://openlibrary.org/works'
+
+function idFromKey(key) {
+  return typeof key === 'string' ? key.split('/').pop() : ''
+}
+
+function normalizeDescription(description) {
+  if (typeof description === 'string') return description
+  if (description && typeof description.value === 'string') return description.value
+  return ''
+}
+
+export async function getBookByWorkId(workId, signal) {
+  const params = new URLSearchParams({
+    q: `key:"/works/${workId}"`,
+    fields: DEFAULT_FIELDS,
+    limit: '1',
+  })
+
+  const response = await fetch(`${BASE_URL}?${params.toString()}`, { signal })
+
+  if (!response.ok) {
+    throw new Error('Gagal memuat detail buku.')
+  }
+
+  const data = await response.json()
+  const doc = Array.isArray(data.docs) ? data.docs[0] : null
+  return doc ? normalizeBook(doc) : null
+}
+
+export async function getWorkDescription(workId, signal, depth = 0) {
+  const response = await fetch(`${WORK_BASE_URL}/${workId}.json`, { signal })
+
+  if (!response.ok) {
+    throw new Error('Gagal memuat deskripsi buku.')
+  }
+
+  const data = await response.json()
+  const isRedirect = data.type?.key === '/type/redirect'
+  const targetId = idFromKey(data.location)
+
+  if (isRedirect && targetId && targetId !== workId && depth < 2) {
+    return getWorkDescription(targetId, signal, depth + 1)
+  }
+
+  return {
+    description: normalizeDescription(data.description),
+    subjects: Array.isArray(data.subjects) ? data.subjects.slice(0, 3) : [],
+  }
+}

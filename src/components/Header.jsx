@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { useLibrary } from '../context/LibraryContext.jsx'
+import { STATUS } from '../data/seedLibrary.js'
 
 const links = [
   { to: '/', label: 'Beranda', end: true },
@@ -10,6 +12,9 @@ const links = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { counts } = useLibrary()
+  const totalBooks =
+    counts[STATUS.DIMILIKI] + counts[STATUS.DIBACA] + counts[STATUS.WISHLIST]
 
   return (
     <header className="site-header">
@@ -42,6 +47,9 @@ export default function Header() {
               onClick={() => setMenuOpen(false)}
             >
               {label}
+              {to === '/koleksi' && totalBooks > 0 ? (
+                <span className="nav-count">{totalBooks}</span>
+              ) : null}
             </NavLink>
           ))}
         </nav>

@@ -1,7 +1,29 @@
 import { Link } from 'react-router-dom'
 import PageIntro from '../components/PageIntro.jsx'
+import { useLibrary } from '../context/LibraryContext.jsx'
+import { STATUS } from '../data/seedLibrary.js'
 
 export default function DashboardPage() {
+  const { counts } = useLibrary()
+
+  const cards = [
+    {
+      label: 'Dimiliki',
+      value: counts[STATUS.DIMILIKI],
+      description: 'Buku yang ada di rak kamu.',
+    },
+    {
+      label: 'Dibaca',
+      value: counts[STATUS.DIBACA],
+      description: 'Bacaan yang sudah selesai.',
+    },
+    {
+      label: 'Wishlist',
+      value: counts[STATUS.WISHLIST],
+      description: 'Buku yang ingin kamu baca.',
+    },
+  ]
+
   return (
     <section className="page">
       <PageIntro
@@ -10,18 +32,13 @@ export default function DashboardPage() {
       />
 
       <div className="placeholder-grid">
-        <article className="placeholder-card">
-          <h2>Dimiliki</h2>
-          <p>Buku yang ada di rak kamu.</p>
-        </article>
-        <article className="placeholder-card">
-          <h2>Dibaca</h2>
-          <p>Bacaan yang sudah selesai.</p>
-        </article>
-        <article className="placeholder-card">
-          <h2>Wishlist</h2>
-          <p>Buku yang ingin kamu baca.</p>
-        </article>
+        {cards.map((card) => (
+          <article className="placeholder-card" key={card.label}>
+            <strong className="stat-number">{card.value}</strong>
+            <h2>{card.label}</h2>
+            <p>{card.description}</p>
+          </article>
+        ))}
       </div>
 
       <Link className="text-link" to="/buku">
