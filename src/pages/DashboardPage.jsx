@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import PageIntro from '../components/PageIntro.jsx'
+import ProjectSummary from '../components/ProjectSummary.jsx'
 import { useLibrary } from '../context/LibraryContext.jsx'
 import { STATUS } from '../data/seedLibrary.js'
 
@@ -10,26 +10,23 @@ export default function DashboardPage() {
     {
       label: 'Dimiliki',
       value: counts[STATUS.DIMILIKI],
-      description: 'Buku yang ada di rak kamu.',
+      description: 'Buku Di Rak Kamu',
     },
     {
       label: 'Dibaca',
       value: counts[STATUS.DIBACA],
-      description: 'Bacaan yang sudah selesai.',
+      description: 'Bacaan Selesai',
     },
     {
       label: 'Wishlist',
       value: counts[STATUS.WISHLIST],
-      description: 'Buku yang ingin kamu baca.',
+      description: 'Daftar Wishlist',
     },
   ]
 
   return (
     <section className="page">
-      <PageIntro
-        title="Perpustakaan pribadi"
-        description="Rak buku, bacaan selesai, dan wishlist kamu."
-      />
+      <PageIntro title="Perpustakaan Pribadi" />
 
       <div className="placeholder-grid">
         {cards.map((card) => (
@@ -41,17 +38,7 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <div className="dashboard-links">
-        <Link className="text-link" to="/buku">
-          Jelajah buku
-        </Link>
-        <Link className="text-link" to="/koleksi">
-          Lihat koleksi
-        </Link>
-        <Link className="text-link" to="/catatan">
-          Buka catatan
-        </Link>
-      </div>
+      <ProjectSummary />
     </section>
   )
 }
