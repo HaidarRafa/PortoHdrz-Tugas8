@@ -8,25 +8,17 @@ import BookCard from '../components/BookCard.jsx'
 import StateMessage from '../components/StateMessage.jsx'
 import Pagination from '../components/Pagination.jsx'
 import useBookSearch from '../hooks/useBookSearch.js'
-import { DEFAULT_QUERY, PAGE_SIZE } from '../services/openLibrary.js'
+import { PAGE_SIZE } from '../services/openLibrary.js'
 
 export default function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const query = searchParams.get('q') ?? DEFAULT_QUERY
+  const query = searchParams.get('q') || ''
   const subject = searchParams.get('subject') || ''
   const sort = searchParams.get('sort') || ''
   const pageParam = Number(searchParams.get('page'))
   const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1
 
   const { books, total, loading, error, refresh } = useBookSearch({ query, subject, sort, page })
-
-  useEffect(() => {
-    if (searchParams.has('q')) return
-    const next = new URLSearchParams(searchParams)
-    next.set('q', DEFAULT_QUERY)
-    next.set('page', '1')
-    setSearchParams(next, { replace: true })
-  }, [searchParams, setSearchParams])
 
   useEffect(() => {
     if (loading || error || total === 0) return
@@ -40,7 +32,8 @@ export default function CatalogPage() {
 
   function handleSearch(value) {
     const next = new URLSearchParams(searchParams)
-    next.set('q', value)
+    if (value) next.set('q', value)
+    else next.delete('q')
     next.set('page', '1')
     setSearchParams(next, { replace: true })
   }
@@ -59,9 +52,13 @@ export default function CatalogPage() {
     setSearchParams(next)
   }
 
+  const emptyMessage = query.trim()
+    ? 'Tidak Ada Buku Ditemukan.'
+    : 'Cari Buku Untuk Memulai.'
+
   return (
     <section className="page">
-      <PageIntro title="Jelajah buku" description="Cari buku dari Open Library." />
+      <PageIntro title="Jelajah Buku" />
 
       <div className="toolbar">
         <SearchBar value={query} onChange={handleSearch} />
@@ -71,19 +68,19 @@ export default function CatalogPage() {
         </div>
       </div>
 
-      {loading ? <StateMessage variant="loading" message="Memuat buku..." /> : null}
+      {loading ? <StateMessage variant="loading" message="Memuat Buku..." /> : null}
 
       {!loading && error ? (
         <StateMessage variant="error" message={error} onRetry={refresh} />
       ) : null}
 
       {!loading && !error && books.length === 0 ? (
-        <StateMessage variant="empty" message="Tidak ada buku ditemukan." />
+        <StateMessage variant="empty" message={emptyMessage} />
       ) : null}
 
       {!loading && !error && books.length > 0 ? (
         <>
-          <p className="result-count">{total.toLocaleString('id-ID')} buku ditemukan</p>
+          <p className="result-count">{total.toLocaleString('id-ID')} Buku Ditemukan</p>
           <div className="book-grid">
             {books.map((book) => (
               <BookCard key={book.workId || book.title} book={book} />

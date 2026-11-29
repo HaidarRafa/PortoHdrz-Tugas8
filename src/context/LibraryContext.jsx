@@ -16,26 +16,6 @@ function createId() {
   return String(Date.now())
 }
 
-function normalizeTraits(subjects) {
-  const seen = new Set()
-  const result = []
-
-  subjects.forEach((subject) => {
-    if (typeof subject !== 'string' || result.length >= 3) return
-    const clean = subject.trim().replace(/\s+/g, ' ')
-    if (!clean) return
-
-    const short = clean.length > 24 ? `${clean.slice(0, 24)}…` : clean
-    const key = short.toLowerCase()
-    if (seen.has(key)) return
-
-    seen.add(key)
-    result.push(short)
-  })
-
-  return result
-}
-
 export function LibraryProvider({ children }) {
   const [entries, setEntries] = useLocalStorage(STORAGE_KEY, SEED_LIBRARY)
 
@@ -79,13 +59,8 @@ export function LibraryProvider({ children }) {
     [updateEntry],
   )
 
-  const setCiriKhas = useCallback(
-    (workId, ciriKhas) => updateEntry(workId, (entry) => ({ ...entry, ciriKhas })),
-    [updateEntry],
-  )
-
   const syncMeta = useCallback(
-    (workId, book, subjects = []) => {
+    (workId, book) => {
       updateEntry(workId, (entry) => ({
         ...entry,
         meta: {
@@ -94,9 +69,6 @@ export function LibraryProvider({ children }) {
           year: book.year,
           coverUrl: book.coverUrl,
         },
-        ciriKhas: entry.ciriKhas.length
-          ? entry.ciriKhas
-          : normalizeTraits(subjects.length ? subjects : book.subjects),
       }))
     },
     [updateEntry],
@@ -149,7 +121,6 @@ export function LibraryProvider({ children }) {
       setFinishedDate,
       setCatatan,
       setTokohFavorit,
-      setCiriKhas,
       syncMeta,
       addKutipan,
       removeKutipan,
@@ -163,7 +134,6 @@ export function LibraryProvider({ children }) {
       setFinishedDate,
       setCatatan,
       setTokohFavorit,
-      setCiriKhas,
       syncMeta,
       addKutipan,
       removeKutipan,

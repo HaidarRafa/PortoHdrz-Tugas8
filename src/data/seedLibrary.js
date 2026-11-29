@@ -19,7 +19,6 @@ export function createEmptyEntry(status = STATUS.WISHLIST) {
     selesaiDibaca: '',
     catatan: '',
     tokohFavorit: '',
-    ciriKhas: [],
     kutipan: [],
     meta: null,
   }

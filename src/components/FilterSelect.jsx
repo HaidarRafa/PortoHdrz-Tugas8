@@ -1,7 +1,7 @@
 import SelectField from './SelectField.jsx'
 
 const options = [
-  { value: '', label: 'Semua topik' },
+  { value: '', label: 'Semua Topik' },
   { value: 'fiction', label: 'Fiksi' },
   { value: 'fantasy', label: 'Fantasi' },
   { value: 'history', label: 'Sejarah' },
@@ -13,7 +13,7 @@ export default function FilterSelect({ value, onChange }) {
   return (
     <SelectField
       id="subject-filter"
-      label="Filter topik"
+      label="Filter Topik"
       value={value}
       options={options}
       onChange={onChange}

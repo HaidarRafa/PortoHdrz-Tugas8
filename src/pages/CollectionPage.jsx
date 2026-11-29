@@ -47,11 +47,11 @@ export default function CollectionPage() {
     setSearchParams(next, { replace: true })
   }
 
-  const label = STATUS_LABELS[status]?.toLowerCase() || 'dalam koleksi'
+  const label = STATUS_LABELS[status] || 'Dalam Koleksi'
 
   return (
     <section className="page">
-      <PageIntro title="Koleksi saya" description="Semua buku yang kamu simpan." />
+      <PageIntro title="Koleksi Saya" />
 
       <div className="toolbar">
         <StatusFilter value={status} onChange={(value) => updateParam('status', value)} />
@@ -63,7 +63,7 @@ export default function CollectionPage() {
       {books.length ? (
         <>
           <p className="result-count">
-            {books.length} buku {label}
+            {books.length} Buku {label}
           </p>
           <div className="book-grid">
             {books.map(([workId, entry]) => (
@@ -73,9 +73,9 @@ export default function CollectionPage() {
         </>
       ) : (
         <>
-          <StateMessage variant="empty" message="Belum ada buku di koleksi ini." />
+          <StateMessage variant="empty" message="Belum Ada Buku Di Koleksi Ini." />
           <Link className="text-link" to="/buku">
-            Jelajahi buku
+            Jelajahi Buku
           </Link>
         </>
       )}
