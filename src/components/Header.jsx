@@ -12,9 +12,16 @@ const links = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { counts } = useLibrary()
+  const { counts, entries } = useLibrary()
   const totalBooks =
     counts[STATUS.DIMILIKI] + counts[STATUS.DIBACA] + counts[STATUS.WISHLIST]
+  const totalNotes = Object.values(entries).reduce(
+    (total, entry) =>
+      total +
+      (typeof entry.catatan === 'string' && entry.catatan.trim() ? 1 : 0) +
+      (entry.kutipan || []).length,
+    0,
+  )
 
   return (
     <header className="site-header">
@@ -49,6 +56,9 @@ export default function Header() {
               {label}
               {to === '/koleksi' && totalBooks > 0 ? (
                 <span className="nav-count">{totalBooks}</span>
+              ) : null}
+              {to === '/catatan' && totalNotes > 0 ? (
+                <span className="nav-count">{totalNotes}</span>
               ) : null}
             </NavLink>
           ))}

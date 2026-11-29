@@ -41,9 +41,17 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <Link className="text-link" to="/buku">
-        Mulai jelajah buku
-      </Link>
+      <div className="dashboard-links">
+        <Link className="text-link" to="/buku">
+          Jelajah buku
+        </Link>
+        <Link className="text-link" to="/koleksi">
+          Lihat koleksi
+        </Link>
+        <Link className="text-link" to="/catatan">
+          Buka catatan
+        </Link>
+      </div>
     </section>
   )
 }
