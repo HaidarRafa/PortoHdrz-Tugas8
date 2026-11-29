@@ -1011,3 +1011,21 @@ code {
     justify-content: space-between;
   }
 }
+
+.page-intro h1,
+.note-book-link,
+.note-body,
+.quote-card blockquote {
+  overflow-wrap: anywhere;
+}
+
+.collection-note {
+  line-clamp: 2;
+}
+
+@media (max-width: 520px) {
+  .collection-meta,
+  .note-facts {
+    gap: 8px;
+  }
+}
